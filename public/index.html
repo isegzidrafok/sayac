@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Sayaç</title>
+</head>
+<body>
+    <h1>Sayaç: <span id="sayi">0</span></h1>
+    <button id="arttir">+1</button>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        var socket = io();
+
+        var sayiSpan = document.getElementById("sayi");
+        var buton = document.getElementById("arttir");
+
+        socket.on("sayac", function(deger){
+            sayiSpan.innerText = deger;
+        });
+
+        buton.onclick = function(){
+            socket.emit("butonaBasti", 1);
+        };
+    </script>
+</body>
+</html>
